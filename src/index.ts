@@ -5,6 +5,7 @@ export const name = 'sagiri'
 export const inject = ['chatluna', 'database']
 
 import { initCache, startCleanup, clearCache, getCacheStats } from './cache'
+import { initTags } from './tags'
 import { matchTags } from './llm'
 import { searchYandere } from './yandere'
 import { selectImages, formatSourceInfo, getImageUrl } from './utils'
@@ -14,6 +15,7 @@ export function apply(ctx: Context, config: ConfigType) {
 
   // 初始化数据库缓存表
   initCache(ctx)
+  initTags(ctx)
   const dispose = startCleanup(ctx, config, logger)
 
   ctx.on('dispose', () => {
@@ -51,7 +53,7 @@ export function apply(ctx: Context, config: ConfigType) {
           searchTags,
           match.rating,
           match.scoreThreshold,
-          40,
+          100,
           logger,
         )
 
